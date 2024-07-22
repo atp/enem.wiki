@@ -32,6 +32,13 @@ lrwxrwxrwx  1 ewout ewout   34 Jan 18 22:05 histescolar.ipynb -> ../uspdisc/hist
 
 de modo que podemos configurar certos diretórios como sendo "públicos" e os notebooks neste diretórios estarão disponíveis para o público em https://voila.atp.usp.br/ 
 
+Novos arquivos com microdados liberados pelo INEP:
+```
+wget --no-check-certificate https://download.inep.gov.br/microdados/microdados_enem_2023.zip
+unzip microdados_enem_2023.zip 
+cd DADOS
+iconv -f iso-8859-1 -t utf-8 ITENS_PROVA_2023.csv > ITENS_PROVA_2023-utf8.csv
+
 
 
 
