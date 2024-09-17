@@ -9,6 +9,14 @@ O servidor que roda o hub.atp.usp.br e o rstudio.atp.usp.br foi atualizado em se
 edustats1 ~ $ nvm current
 v22.8.0
 ```
+* python3.11 e R4.4 instalados via apt, mas com poucos pacotes. 
+* Pacotes do R instalados via apt, em `/usr/lib/R/library/`:
+```
+edustats1 ~ $ ls /usr/lib/R/library/
+base  class    codetools  datasets  graphics   grid        lattice  Matrix   mgcv  nnet      rpart    splines  stats4    tcltk  translations
+boot  cluster  compiler   foreign   grDevices  KernSmooth  MASS     methods  nlme  parallel  spatial  stats    survival  tools  utils
+```
+* Pacotes de Python instalado via apt
 
 
 
