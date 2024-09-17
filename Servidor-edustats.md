@@ -16,8 +16,28 @@ edustats1 ~ $ ls /usr/lib/R/library/
 base  class    codetools  datasets  graphics   grid        lattice  Matrix   mgcv  nnet      rpart    splines  stats4    tcltk  translations
 boot  cluster  compiler   foreign   grDevices  KernSmooth  MASS     methods  nlme  parallel  spatial  stats    survival  tools  utils
 ```
-* Pacotes de Python instalado via apt
+* Mas outros pacotes R foram instalado via o terminal R (conta root) com `install.packages`:
+```
+ edustats1 ~ $ ls /usr/local/lib/R/site-library/
+audio      callr       Deriv     fansi         generics     htmltools  listenv   mirt        pkgbuild   promises       rematch2     R.utils      sourcetools  vegan
+base64enc  cli         desc      fastmap       globals      httpuv     lpSolve   mirtCAT     pkgconfig  ps             rlang        sass         testthat     waldo
+beepr      commonmark  diffobj   fontawesome   glue         jquerylib  magrittr  parallelly  pkgload    R6             R.methodsS3  sessioninfo  tibble       withr
+brio       crayon      digest    fs            GPArotation  jsonlite   markdown  pbapply     praise     rappdirs       R.oo         shiny        tidyselect   xfun
+bslib      curl        dplyr     future        gridExtra    later      memoise   permute     processx   Rcpp           rprojroot    SimDesign    utf8         xtable
+cachem     dcurver     evaluate  future.apply  gtable       lifecycle  mime      pillar      progressr  RcppArmadillo  RPushbullet  snow         vctrs
+```
+* Pacotes de Python instalado via apt, veja `dpkg -l | grep python3`
+* Mas Jupyterhub, Jupyterlab e a maior parte do stack científico (`numpy`, `pandas`, etc. etc. ) foi instalado num venv:
+```
+python3 -m venv /srv/jupyterhub
+source bin/activate
+pip install -U xxx
+```
+* O Jupyterhub, Jupyterlab etc. estão rodando neste virtual environment que deve ser ativado com Jupyterhub rodando (`jupyterhub -f /etc/jupyterhub/jupyterhub_config.py`) cada vez quando o servidor é rebooted.
 
+* Git, Pandoc e Texlive instalado via apt
+
+### Instalando pacotes de R ou Python no seu próprio home
 
 
 
