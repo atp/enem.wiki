@@ -37,7 +37,14 @@ pip install -U xxx
 
 * Git, Pandoc e Texlive instalado via apt
 
+### Após rebootar o servidor
+Estamos rodando o Jupyterhub sem ser um serviço oficial do systemd, então é preciso rodar novamente o serviço num screen:
+```
+
+```
+
 ### Instalando pacotes de R ou Python no seu próprio home
+
 
 
 
