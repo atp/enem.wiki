@@ -9,14 +9,14 @@ O servidor que roda o hub.atp.usp.br e o rstudio.atp.usp.br foi atualizado em se
 edustats1 ~ $ nvm current
 v22.8.0
 ```
-* python3.11 e R4.4 instalados via apt, mas com poucos pacotes. 
+* python3.11 e R4.4 instalados via apt, mas com poucos pacotes. Outros pacotes foram instalados usando `pip` (num venv) e `install.packages()` respectivamente (veja abaixo). Para instalar pacotes somente para seu usuário, veja [abaixo](#Instalando-pacotes-de-R-ou-Python-no-seu-próprio-home](#instalando-pacotes-de-r-ou-python-no-seu-pr%C3%B3prio-home).
 * Pacotes do R instalados via apt, em `/usr/lib/R/library/`:
 ```
 edustats1 ~ $ ls /usr/lib/R/library/
 base  class    codetools  datasets  graphics   grid        lattice  Matrix   mgcv  nnet      rpart    splines  stats4    tcltk  translations
 boot  cluster  compiler   foreign   grDevices  KernSmooth  MASS     methods  nlme  parallel  spatial  stats    survival  tools  utils
 ```
-* Mas outros pacotes R foram instalado via o terminal R (conta root) com `install.packages`:
+* Outros pacotes R foram instalado via o terminal R (conta root) com `install.packages`:
 ```
  edustats1 ~ $ ls /usr/local/lib/R/site-library/
 audio      callr       Deriv     fansi         generics     htmltools  listenv   mirt        pkgbuild   promises       rematch2     R.utils      sourcetools  vegan
