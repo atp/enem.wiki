@@ -4,12 +4,13 @@ O servidor que roda o hub.atp.usp.br e o rstudio.atp.usp.br foi atualizado em se
 É um VM na [nuvem USP](https://internuvem.usp.br/client/). Atualmente há
 * 8 vCPU, 32GB RAM
 * Debian 12
+* Três discos em `/var/dados1` (100GB), `/var/dados2` (500GB) e `/var/dados3` (1,5TB). Por agora no dados1 e dados2 tem os home dos usuários e em dados3 tem microdados comuns (do inep, pisa, etc.) 
 * Node / npm instalado com nvm: 
 ```shell
 edustats1 ~ $ nvm current
 v22.8.0
 ```
-* python3.11 e R4.4 instalados via apt, mas com poucos pacotes. Outros pacotes foram instalados usando `pip` (num venv) e `install.packages()` respectivamente (veja abaixo). Para instalar pacotes somente para seu usuário, veja [abaixo](#Instalando-pacotes-de-R-ou-Python-no-seu-próprio-home](#instalando-pacotes-de-r-ou-python-no-seu-pr%C3%B3prio-home).
+* python3.11 e R4.4 instalados via apt, mas com poucos pacotes. Outros pacotes foram instalados usando `pip` (num venv) e `install.packages()` respectivamente (veja abaixo). Para instalar pacotes somente para seu usuário, veja abaixo para [R](#r) ou [Python](#python)
 * Pacotes do R instalados via apt, em `/usr/lib/R/library/`:
 ```
 edustats1 ~ $ ls /usr/lib/R/library/
@@ -52,6 +53,7 @@ cd ~/voila
 ewout@edustats1:~/voila$ source /srv/jupyterhub/bin/activate
 voila  --no-browser --Voila.ip='0.0.0.0' .
 ```
+E isso deve levantar um serviço no `http://edustats1:8866/` (que é onde o `haproxy` no `gateway` vai encaminhar requisições para https://voila.atp.usp.br.
 
 ### Instalando pacotes de R ou Python no seu próprio home
 
@@ -63,6 +65,41 @@ install.packages("nome-do-pacote")
 Eles ficarão no seu home, no diretório `home/user/R/x86_64-pc-linux-gnu-library/4.4/
 
 #### Python
+##### Usando um `venv`
+No terminal do hub.atp.usp.br está trabalhando no venv Jupyterhub e não vai poder usar simplesmente o `pip`:
+```
+ewout@edustats1:/var/dados2/home/ewout/idd$ pip install -U pymer4 --user
+ERROR: Can not perform a '--user' install. User site-packages are not visible in this virtualenv.
+```
+Mas de qualquer maneira, é melhor (mais limpo, mais fácil de manter e mais reprodutível) usar um outro venv para instalar os pacotes que precisa para seu projeto. Primeiro, mude para o diretório do seu projeto e crie o venv:
+```
+python3 -m venv iddenv
+source iddenv/bin/activate
+pip install -U pip
+pip install -U ipykernel
+python3 -m ipykernel install --user --name=iddenv
+```
+É interessante colocar o diretório do venv no .gitignore do repositório. Após ativar, use pip para se auto-atualizar e instalar `ipykernel`, necessário para o passo seguinte, que deixe o venv visível para os notebooks em Jupyterlab. 
+
+Agora pode instalar os pacotes e usar com um notebook com o kernel que criou acima. E.g.
+```
+pip install -U pymer4
+```
+Pode fechar o terminal, e os notebooks com este kernel vão continuar funcionar. Mas lembre que para instalar outros pacotes, vai ser que ativar o venv: `source iddenv/bin/activate`
+
+Para remover o kernel e o venv:
+```
+jupyter kernelspec list
+jupyter kernelspec uninstall iddenv
+deactivate (se o venv estava ativo)
+rm -rf iddenv
+```
+##### No terminal do servidor
+Fora do ambiente Jupyterhub pode usar pip install --user para instalar pacotes:
+```
+
+```
+
 
 
 
