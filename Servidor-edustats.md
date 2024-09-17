@@ -65,8 +65,7 @@ install.packages("nome-do-pacote")
 Eles ficarão no seu home, no diretório `home/user/R/x86_64-pc-linux-gnu-library/4.4/
 
 #### Python
-##### Usando um `venv`
-No terminal do hub.atp.usp.br está trabalhando no venv Jupyterhub e não vai poder usar simplesmente o `pip`:
+Não é mais possível instalar pacotes usando pip install -U pacote --user, nem no terminal do debian, nem no terminal do hub.atp.usp.br, lá está trabalhando no venv Jupyterhub e não pode usar o pip sem venv:
 ```
 ewout@edustats1:/var/dados2/home/ewout/idd$ pip install -U pymer4 --user
 ERROR: Can not perform a '--user' install. User site-packages are not visible in this virtualenv.
@@ -94,12 +93,6 @@ jupyter kernelspec uninstall iddenv
 deactivate (se o venv estava ativo)
 rm -rf iddenv
 ```
-##### No terminal do servidor
-Fora do ambiente Jupyterhub pode usar pip install --user para instalar pacotes:
-```
-
-```
-
 
 
 
