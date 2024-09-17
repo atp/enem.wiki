@@ -84,7 +84,7 @@ Agora pode instalar os pacotes e usar com um notebook com o kernel que criou aci
 ```
 pip install -U pymer4
 ```
-Pode fechar o terminal, e os notebooks com este kernel vão continuar funcionar. Mas lembre que para instalar outros pacotes, vai ser que ativar o venv: `source iddenv/bin/activate`
+Pode fechar o terminal, e os notebooks com este kernel vão continuar funcionar. Mas lembre que para instalar outros pacotes, vai ter que ativar o venv: `source iddenv/bin/activate`
 
 Para remover o kernel e o venv:
 ```
