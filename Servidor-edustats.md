@@ -38,13 +38,31 @@ pip install -U xxx
 * Git, Pandoc e Texlive instalado via apt
 
 ### Após rebootar o servidor
-Estamos rodando o Jupyterhub sem ser um serviço oficial do systemd, então é preciso rodar novamente o serviço num screen:
+O Rstudio é instalado como serviço do systemd, mas estamos rodando o Jupyterhub sem ser um serviço oficial do systemd, então é preciso rodar novamente o serviço num screen:
+```
+screen
+cd /srv/jupyterhub
+source bin/activate
+jupyterhub -f /etc/jupyterhub/jupyterhub_config.py
 ```
 
+Para deixar o Voila rodar os notebooks em `ewout@edustats1:~/voila`:
+```
+cd ~/voila
+ewout@edustats1:~/voila$ source /srv/jupyterhub/bin/activate
+voila  --no-browser --Voila.ip='0.0.0.0' .
 ```
 
 ### Instalando pacotes de R ou Python no seu próprio home
 
+#### R
+Pacotes podem ser instalado usando o interface do RStudio, ou num console R usando
+```
+install.packages("nome-do-pacote")
+```
+Eles ficarão no seu home, no diretório `home/user/R/x86_64-pc-linux-gnu-library/4.4/
+
+#### Python
 
 
 
