@@ -40,25 +40,7 @@ cd DADOS
 iconv -f iso-8859-1 -t utf-8 ITENS_PROVA_2023.csv > ITENS_PROVA_2023-utf8.csv
 ```
 
-Após atualizar o R no servidor edustats, é preciso instalar novamente algumas bibliotecas do R não-globais, localmente no ambiente do seu  usuário. Neste caso, deve rodar:
-
-```
-import rpy2
-import rpy2.robjects as robjects
-from rpy2.robjects import pandas2ri
-from rpy2.robjects.packages import importr
-import os
-
-utils = importr('utils')
-base = importr('base')
-
-# descomentar após uma atualização do R
-utils.install_packages('mirt')
-utils.install_packages('mirtCAT')
-
-mirt = importr('mirt')
-mirtcat = importr("mirtCAT")
-```
+Após atualizar o R no servidor edustats, é preciso instalar novamente as bibliotecas do R não-globais, aqueles que instalou localmente no ambiente do seu  usuário. Veja [aqui](wiki/Servidor-edustats#r).
 
 
 
