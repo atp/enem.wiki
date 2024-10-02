@@ -40,6 +40,16 @@ cd DADOS
 iconv -f iso-8859-1 -t utf-8 ITENS_PROVA_2023.csv > ITENS_PROVA_2023-utf8.csv
 ```
 
+Atualização de somente um arquivo (de vez em quando o INEP atualize alguns arquivos dos [microdados](https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem)). 
+
+Veja a 2a resposta em https://unix.stackexchange.com/questions/14120/extract-only-a-specific-file-from-a-zipped-archive-to-a-given-directory para como extrair um único arquivo de um zip.
+```
+wget https://download.inep.gov.br/microdados/microdados_enem_2009.zip
+unzip -l microdados_enem_2009.zip (listar conteúdo)
+unzip -j microdados_enem_2009.zip "DADOS/ITENS_PROVA_2009.csv" (só extrair 1 arquivo)
+```
+
+
 Após atualizar o R no servidor edustats, é preciso instalar novamente as bibliotecas do R não-globais, aqueles que instalou localmente no ambiente do seu  usuário. Veja [aqui](wiki/Servidor-edustats#r).
 
 
